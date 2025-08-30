@@ -1,0 +1,407 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Exam</title>
+    <style>
+        .title-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #040404;
+            color: rgb(255, 254, 254);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 34px;
+            font-weight: 600;
+        }
+
+        .templatemo-login-widget header h1 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: 600;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            background: url('{% static "images/exam.gif" %}') no-repeat center center fixed;
+            background-size: contain; 
+            background-position: calc(50% - 150px) center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #F0F1F2;
+            padding: 50px;
+            width: 400px;
+            margin-left: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .timer {
+            position: absolute;
+            top: 10px;
+            right: 100px;
+            font-weight: bold;
+            color: red;
+        }
+
+        .question {
+            margin-bottom: 15px;
+        }
+
+        .options {
+            margin-bottom: 15px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 8px 16px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            background: #4CAF50;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: gray;
+        }
+
+        .gif-container {
+    position: fixed;  /* Fixes the position of the gif */
+    top: 50%;         /* Vertically center the gif */
+    right: 20px;      /* Position the gif 20px from the right side */
+    transform: translateY(-50%);  /* Adjust vertical position to truly center */
+    z-index: 9999;    /* Ensure it stays on top of other content */
+    width: 500px;      /* Adjust the width to reduce the size */
+    height: 500px;     /* Adjust the height to reduce the size */
+}
+
+.gif-container img {
+    width: 100%;      /* Make the image fit within the container */
+    height: 100%;     /* Make the image fit within the container */
+    object-fit: contain; /* Ensure the image retains its aspect ratio */
+}
+
+.gif-container-2 {
+    position: fixed;  /* Fixes the position of the gif */
+    top: 50%;         /* Vertically position the gif */
+    left: 0;          /* Align the gif to the left side of the screen */
+    transform: translateY(-50%);  /* Adjust vertical position to truly center */
+    z-index: 9999;    /* Ensure it stays on top of other content */
+    width: 300px;      /* Reduce the width of the gif */
+    height: 300px;     /* Reduce the height of the gif */
+}
+
+.gif-container-2 img {
+    width: 100%;      /* Make the image fit within the container */
+    height: 100%;     /* Make the image fit within the container */
+    object-fit: contain; /* Ensure the image retains its aspect ratio */
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="title-bar">
+        Smart Learn
+    </div>
+
+    <div class="gif-container">
+        <img src="{% static 'images/typing.gif' %}" alt="Typing..." />
+    </div>
+    <div class="gif-container-2">
+        <img src="{% static 'images/typing2.gif' %}" alt="Typing..." />
+    </div>
+
+    <div class="card" id="intro-card">
+        <h2>Welcome to the Operating System Knowledge Assessment Quiz</h2>
+        <p>
+            This quiz is designed to assess your understanding of the Operating System subject. Your score will determine if you're eligible to proceed to the next modules. 
+            If your score is below 30, you will not be able to access the following modules, so it's important to prepare well and attend the quiz.
+        </p>
+        <p>
+            <strong>Instructions:</strong>
+            <ul>
+                <li>The quiz consists of 10 multiple-choice questions based on the Operating System subject.</li>
+                <li>You have 5 minutes to complete the quiz.</li>
+                <li>Answer each question carefully. There is no negative marking.</li>
+                <li>Your score must be at least 30 to proceed to the next module.</li>
+            </ul>
+        </p>
+        <button onclick="startQuiz()" style="margin-top: 20px;">Start Test</button>
+    </div>
+   
+    <div class="card" id="exam-card" style="display: none;">
+        <!-- Timer -->
+        <div class="timer" id="timer">Time: 05:00</div>
+
+        <!-- Question -->
+        <div id="question-container">
+            <h3 id="question-number">Question 1</h3>
+            <p id="question-text">Which data structure uses LIFO (Last In, First Out) principle?</p>
+            <div class="options"></div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="btn-container">
+            <button id="prev" onclick="prevQuestion()" disabled>Previous</button>
+            <button id="next" onclick="nextQuestion()">Next</button>
+        </div>
+
+        <!-- Submit Button -->
+        <button id="submit" onclick="submitExam()" style="display:none; margin-top: 20px;">Submit</button>
+    </div>
+    <script>
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]') ? document.querySelector('[name=csrfmiddlewaretoken]').value : '';  // Ensure csrfToken exists
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        const questions = [
+            {
+                text: "What is the role of the operating system in a computer?",
+                options: ["Memory management", "Device management", "Process management", "All of the above"],
+                answer: "D",
+                points: 10
+            },
+            {
+                text: "Which of the following is a process state in the operating system?",
+                options: ["New", "Ready", "Running", "All of the above"],
+                answer: "D",
+                points: 10
+            },
+            {
+                text: "What is a 'deadlock' in an operating system?",
+                options: ["A process that is stuck in an infinite loop", "A situation where processes can't proceed due to resource allocation", "A failure of the OS kernel", "A process that has completed execution"],
+                answer: "B",
+                points: 10
+            },
+            {
+                text: "Which scheduling algorithm does not consider process priorities?",
+                options: ["First Come First Serve (FCFS)", "Round Robin (RR)", "Priority Scheduling", "Shortest Job Next (SJN)"],
+                answer: "A",
+                points: 10
+            },
+            {
+                text: "Which is the main function of the operating system's kernel?",
+                options: ["Managing hardware resources", "Managing user interface", "Running applications", "Handling networking protocols"],
+                answer: "A",
+                points: 10
+            }
+        ];
+
+        shuffleArray(questions);
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answers = new Array(questions.length).fill(null);
+
+        let timeLeft = 300;
+        let timer;
+
+        function startTimer() {
+            timer = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    submitExam();
+                }
+            }, 1000);
+        }
+      
+
+        function displayQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById("question-number").innerText = `Question ${currentQuestion + 1}`;
+            document.getElementById("question-text").innerText = question.text;
+
+            let optionsHtml = "";
+            question.options.forEach((option, index) => {
+                const isChecked = answers[currentQuestion] === String.fromCharCode(65 + index) ? "checked" : "";
+                optionsHtml += `<label><input type="radio" name="option" value="${String.fromCharCode(65 + index)}" ${isChecked}> ${String.fromCharCode(65 + index)}) ${option}</label><br>`;
+            });
+            document.querySelector(".options").innerHTML = optionsHtml;
+
+            document.getElementById("prev").disabled = currentQuestion === 0;
+
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById("next").style.display = "none";
+                document.getElementById("prev").style.dispay ="none"
+                document.getElementById("submit").style.display = "block";
+            } else {
+                document.getElementById("next").style.display = "block";
+                document.getElementById("submit").style.display = "none";
+            }
+        }
+
+        function nextQuestion() {
+            saveAnswer();
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            saveAnswer();
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        function saveAnswer() {
+            const selectedOption = document.querySelector('input[name="option"]:checked');
+            if (selectedOption) {
+                answers[currentQuestion] = selectedOption.value;
+            }
+        }
+
+        function submitExam() {
+    saveAnswer(); // Save the answer for the last question
+    clearInterval(timer); // Stop the timer
+
+    score = 0;
+    questions.forEach((question, index) => {
+        if (answers[index] === question.answer) {
+            score += question.points;
+        }
+    });
+
+    // Disable buttons after submitting
+    document.getElementById("submit").disabled = true;
+    document.getElementById("prev").disabled = true;
+    document.getElementById("next").disabled = true;
+
+    // Display "Time Over" if time runs out
+    if (timeLeft <= 0) {
+        document.getElementById("timer").innerText = "Time Over";
+    }
+
+    sendScoreToServer(score);
+    // Show the final score in an alert
+    alert(`Exam Submitted! Your Score: ${score}`);
+
+    // Check if the score is below 30
+    if (score < 30) {
+        // Show a red container with a "bad luck" emoji
+        const badLuckContainer = document.createElement("div");
+        badLuckContainer.style.backgroundColor = "red";
+        badLuckContainer.style.color = "white";
+        badLuckContainer.style.padding = "20px";
+        badLuckContainer.style.borderRadius = "10px";
+        badLuckContainer.style.textAlign = "center";
+        badLuckContainer.style.position = "fixed";
+        badLuckContainer.style.top = "50%";
+        badLuckContainer.style.left = "50%";
+        badLuckContainer.style.transform = "translate(-50%, -50%)";
+        badLuckContainer.style.zIndex = "1000";
+        badLuckContainer.style.opacity = "1";
+        badLuckContainer.innerHTML = `<p><span style="font-size: 40px;">😞</span><br>Your score is below 30. Better luck next time!</p>`;
+        document.body.appendChild(badLuckContainer);
+
+        // Set a timeout to fade and remove the container after 3 seconds
+        setTimeout(() => {
+            badLuckContainer.style.transition = "opacity 1s";
+            badLuckContainer.style.opacity = "0";
+            setTimeout(() => {
+                badLuckContainer.remove(); // Remove the container after the fade effect
+            }, 1000);
+        }, 3000);
+    } else {
+        // Show a green container with a "success" emoji for eligible users
+        const eligibleContainer = document.createElement("div");
+        eligibleContainer.style.backgroundColor = "green";
+        eligibleContainer.style.color = "white";
+        eligibleContainer.style.padding = "20px";
+        eligibleContainer.style.borderRadius = "10px";
+        eligibleContainer.style.textAlign = "center";
+        eligibleContainer.style.position = "fixed";
+        eligibleContainer.style.top = "50%";
+        eligibleContainer.style.left = "50%";
+        eligibleContainer.style.transform = "translate(-50%, -50%)";
+        eligibleContainer.style.zIndex = "1000";
+        eligibleContainer.style.opacity = "1";
+        eligibleContainer.innerHTML = `<p><span style="font-size: 40px;">🎉</span><br>Congratulations! You are eligible to for upcomming!</p>`;
+        document.body.appendChild(eligibleContainer);
+
+        // Set a timeout to fade and remove the container after 3 seconds
+        setTimeout(() => {
+            eligibleContainer.style.transition = "opacity 1s";
+            eligibleContainer.style.opacity = "0";
+            setTimeout(() => {
+                eligibleContainer.remove(); // Remove the container after the fade effect
+            }, 1000);
+        }, 3000);
+    }
+}
+
+
+        function startQuiz() {
+        // Hide the intro card
+        document.getElementById("intro-card").style.display = "none";
+        
+        // Show the quiz card
+        document.getElementById("exam-card").style.display = "block";
+
+        // Start the timer
+        startTimer();
+
+        // Display the first question
+        displayQuestion();
+    }
+    function sendScoreToServer(score) {
+    fetch("/submit_score/", {  // Replace with your Django URL path
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": csrfToken  // CSRF token required for Django
+        },
+        body: JSON.stringify({
+            score: score , // Pass the score in JSON format
+            quiz: "quiz1" 
+        })
+    })
+    .then(response => {
+        if (response.ok) {
+            return response.json();  // Optional: handle server response
+        } else {
+            throw new Error("Failed to send score to server");
+        }
+    })
+    .then(data => {
+        console.log("Server Response:", data);  // Log response for debugging
+    })
+    .catch(error => {
+        console.error("Error:", error);  // Log any errors
+    });
+}
+
+    </script>
+</body>
+</html>
+

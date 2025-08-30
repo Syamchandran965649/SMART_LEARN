@@ -1,0 +1,334 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Exam</title>
+    <style>
+         .title-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #040404;
+            color: rgb(255, 254, 254);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 34px;
+            font-weight: 600;
+        }
+
+        .templatemo-login-widget header h1 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: 600;
+        }
+        body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f9;
+        background: url('{% static "images/exam.gif" %}') no-repeat center center fixed;
+        background-size: contain; /* Ensures the whole image fits within the viewport */
+        background-position: calc(50% - 150px) center; /* Moves the image 50px to the left */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+}
+
+
+        .card {
+            background: #F0F1F2;
+            padding: 50px;
+            width: 400px;
+            margin-left: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .timer {
+            position: absolute;
+            top: 10px;
+            right: 100px;
+            font-weight: bold;
+            color: red;
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        .options {
+            margin-bottom: 15px;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            padding: 8px 16px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            background: #4CAF50;
+            cursor: pointer;
+        }
+        button:disabled {
+            background: gray;
+        }
+    </style>
+</head>
+<body>
+    <div class="title-bar">
+        Smart Learn
+    </div>
+
+    <div class="card" id="intro-card">
+        <h2>Welcome to the Knowledge Assessment Quiz</h2>
+        <p>
+            Before signing up, take this short quiz to help us understand your current knowledge level.
+            Based on your performance, we will provide personalized learning resources tailored to your needs.
+        </p>
+        <p>
+            <strong>Instructions:</strong>
+            <ul>
+                <li>The quiz consists of 10 multiple-choice questions.</li>
+                <li>You have 5 minutes to complete the quiz.</li>
+                <li>Answer each question carefully. There is no negative marking.</li>
+            </ul>
+        </p>
+        <button onclick="startQuiz()" style="margin-top: 20px;">Start Test</button>
+    </div>
+
+    <div class="card" id="exam-card" style="display: none;">
+        <!-- Timer -->
+        <div class="timer" id="timer">Time: 05:00</div>
+
+        <!-- Question -->
+        <div id="question-container">
+            <h3 id="question-number">Question 1</h3>
+            <p id="question-text">Which data structure uses LIFO (Last In, First Out) principle?</p>
+            <div class="options"></div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="btn-container">
+            <button id="prev" onclick="prevQuestion()" disabled>Previous</button>
+            <button id="next" onclick="nextQuestion()">Next</button>
+        </div>
+
+        <!-- Submit Button -->
+        <button id="submit" onclick="submitExam()" style="display:none; margin-top: 20px;">Submit</button>
+    </div>
+
+    <script>
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]') ? document.querySelector('[name=csrfmiddlewaretoken]').value : '';  // Ensure csrfToken exists
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        const questions = [
+        {
+            text: "Which data structure uses LIFO (Last In, First Out) principle?",
+            options: ["Queue", "Stack", "Linked List", "Array"],
+            answer: "B",
+            points: 10
+        },
+        {
+            text: "What is the time complexity of binary search in a sorted array?",
+            options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+            answer: "B",
+            points: 12
+        },
+        {
+            text: "Which layer in the OSI model is responsible for end-to-end communication?",
+            options: ["Network Layer", "Transport Layer", "Data Link Layer", "Application Layer"],
+            answer: "B",
+            points: 10
+        },
+        {
+            text: "What does the 'public' keyword in Java indicate?",
+            options: ["Accessible only in its class", "Accessible by any class", "Restricts access", "Makes constant"],
+            answer: "B",
+            points: 8
+        },
+        {
+            text: "Which is the correct syntax for declaring a variable in Java?",
+            options: ["int x;", "x int;", "int x = 5;", "int x: 5;"],
+            answer: "A",
+            points: 15
+        },
+        {
+            text: "Which sorting algorithm is the most efficient in the average case?",
+            options: ["Bubble Sort", "Merge Sort", "Quick Sort", "Insertion Sort"],
+            answer: "B",
+            points: 10
+        },
+        {
+            text: "Which of the following is a valid data type in Java?",
+            options: ["int", "float", "boolean", "All of the above"],
+            answer: "D",
+            points: 5
+        },
+        {
+            text: "Which algorithm is used for finding the shortest path in a graph?",
+            options: ["Dijkstra", "Kruskal", "Prim", "Floyd-Warshall"],
+            answer: "A",
+            points: 10
+        },
+        {
+            text: "What does HTTP stand for?",
+            options: ["Hypertext Transfer Protocol", "Hyper Transfer Text Protocol", "Hyper Transfer Protocol", "None of the above"],
+            answer: "A",
+            points: 10
+        },
+        {
+            text: "What is the default value of a boolean variable in Java?",
+            options: ["true", "false", "null", "undefined"],
+            answer: "B",
+            points: 10
+        }
+        ];
+
+        shuffleArray(questions);
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answers = new Array(questions.length).fill(null);
+
+        let timeLeft = 300;
+        let timer;
+
+        function startTimer() {
+            timer = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById("timer").innerText = `Time: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    submitExam();
+                }
+            }, 1000);
+        }
+      
+
+        function displayQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById("question-number").innerText = `Question ${currentQuestion + 1}`;
+            document.getElementById("question-text").innerText = question.text;
+
+            let optionsHtml = "";
+            question.options.forEach((option, index) => {
+                const isChecked = answers[currentQuestion] === String.fromCharCode(65 + index) ? "checked" : "";
+                optionsHtml += `<label><input type="radio" name="option" value="${String.fromCharCode(65 + index)}" ${isChecked}> ${String.fromCharCode(65 + index)}) ${option}</label><br>`;
+            });
+            document.querySelector(".options").innerHTML = optionsHtml;
+
+            document.getElementById("prev").disabled = currentQuestion === 0;
+
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById("next").style.display = "none";
+                document.getElementById("prev").style.dispay ="none"
+                document.getElementById("submit").style.display = "block";
+            } else {
+                document.getElementById("next").style.display = "block";
+                document.getElementById("submit").style.display = "none";
+            }
+        }
+
+        function nextQuestion() {
+            saveAnswer();
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            saveAnswer();
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        function saveAnswer() {
+            const selectedOption = document.querySelector('input[name="option"]:checked');
+            if (selectedOption) {
+                answers[currentQuestion] = selectedOption.value;
+            }
+        }
+
+        function submitExam() {
+            saveAnswer();
+            clearInterval(timer);
+
+            score = 0;
+            questions.forEach((question, index) => {
+                if (answers[index] === question.answer) {
+                    score += question.points;
+                }
+            });
+
+            document.getElementById("submit").disabled = true;
+            document.getElementById("prev").disabled = true;
+            document.getElementById("next").disabled = true;
+            document.getElementById("timer").innerText = "Time Over";
+
+            sendScoreAndTime(score, timeLeft);
+            alert(`Exam Submitted! Your Score: ${score}`);
+            
+        }
+        function startQuiz() {
+        // Hide the intro card
+        document.getElementById("intro-card").style.display = "none";
+        
+        // Show the quiz card
+        document.getElementById("exam-card").style.display = "block";
+
+        // Start the timer
+        startTimer();
+
+        // Display the first question
+        displayQuestion();
+    }
+
+
+
+    function sendScoreAndTime(score, timeLeft) {
+    fetch('/quiz/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken
+        },
+        body: JSON.stringify({ score: score, timeSpent: 300 - timeLeft })
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Check if the response is successful
+        if (data.success) {
+            // Display the alert on success
+            alert('Registration successful!');
+
+            // Redirect to the index.html page
+            window.location.href = '/index/';  // Adjust URL as needed
+        } else {
+            console.error('Error: ', data.error);
+        }
+    })
+    .catch(error => console.error('Error:', error));
+}
+
+
+       
+    </script>
+</body>
+</html>
+

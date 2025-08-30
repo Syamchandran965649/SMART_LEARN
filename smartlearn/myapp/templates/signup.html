@@ -1,0 +1,258 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Learn</title>
+    <meta name="description" content="">
+    <meta name="author" content="templatemo">
+
+    <!-- Adding Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Adding Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Use Django static files -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 10px;
+            background-image: url("{% static 'images/login.gif' %}");
+            background-size: auto 100%; /* Full height, auto width */
+            background-repeat: no-repeat;
+            background-position: left 20px top 30px; /* Small gap: 20px from left, 10px from top */
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            box-sizing: border-box; /* Include padding in total size */
+        }
+
+        /* Login Box with space adjustments */
+        .templatemo-content-widget {
+        position: absolute;
+        top: 50%;  /* Center vertically */
+        right: 6;  /* Align to the right */
+        transform: translateY(-50%); /* Adjust to perfectly center the container */
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 40px 50px;
+        border-radius: 10px;
+        width: 100%;
+        max-width: 800px; /* Adjust width to accommodate two columns */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+
+        /* Title Bar */
+        .title-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #040404;
+            color: rgb(255, 254, 254);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 34px;
+            font-weight: 600;
+        }
+
+        .templatemo-login-widget header h1 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Form Group */
+        .form-group {
+            margin-bottom: 20px;
+            box-sizing: border-box; /* Ensure padding doesn't cause overflow */
+        }
+
+        /* Label and Input Fields */
+        label {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form-control {
+        border-radius: 25px; /* Slightly smaller border radius */
+        padding: 8px 12px; /* Reduced padding */
+        font-size: 14px; /* Smaller font size */
+        border: 1px solid #ccc;
+        width: 90%; /* Adjust width to make it more compact */
+        margin: 10px 0;
+    }
+
+
+        /* Submit Button */
+        .templatemo-blue-button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 0;
+            width: 100%;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .templatemo-blue-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Signup Link */
+        .signup-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .signup-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: azure;
+        }
+
+        /* Flexbox for two-column layout */
+        .form-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px; /* Adding gap between columns */
+        }
+
+        .form-group.left, .form-group.right {
+            width: 48%; /* Half width for each */
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            body {
+                background-size: cover; /* Adjust for smaller screens */
+                background-position: center;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .templatemo-content-widget {
+                margin: 20px;
+                padding: 30px 20px;
+                width: 100%;
+            }
+
+            .title-bar {
+                font-size: 28px;
+                padding: 15px 0;
+            }
+
+            .form-group.left, .form-group.right {
+                width: 100%; /* Full width on smaller screens */
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Title Bar -->
+    <div class="title-bar">
+        Smart Learn
+    </div>
+
+    <!-- Signup Container -->
+    <div style="margin-left: 300px;  background: linear-gradient(to bottom, #ffafbd, #ffc3a0); " class="templatemo-content-widget templatemo-login-widget">
+        <header class="text-center">
+            <h1>Signup</h1>
+        </header>
+
+        <!-- Signup Form -->
+        <form action="{% url 'signup' %}" method="POST"  class="templatemo-login-form">
+            {% csrf_token %}
+            
+            <div class="form-container">
+                <!-- Full Name Field -->
+                <div class="form-group left">
+                    <label for="full_name"><i class="fa fa-user fa-fw"></i> Full Name</label>
+                    <input type="text" id="full_name" name="full_name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+
+                <!-- Institution Field -->
+                <div class="form-group right">
+                    <label for="institution"><i class="fa fa-building fa-fw"></i> Institution</label>
+                    <input type="text" id="institution" name="institution" class="form-control" placeholder="Enter your institution name" required>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <!-- Stream Field -->
+                <div class="form-group left">
+                    <label for="stream"><i class="fa fa-graduation-cap fa-fw"></i> Stream</label>
+                    <input type="text" id="stream" name="stream" class="form-control" placeholder="Enter your stream" required>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group right">
+                    <label for="email"><i class="fa fa-envelope fa-fw"></i> Email</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <!-- Phone Field -->
+                <div class="form-group left">
+                    <label for="phone"><i class="fa fa-phone fa-fw"></i> Phone</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="Enter your phone number" required>
+                </div>
+
+                <!-- Username Field -->
+                <div class="form-group right">
+                    <label for="username"><i class="fa fa-user fa-fw"></i> Username</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Choose a username" required>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <!-- Password Field -->
+                <div class="form-group left">
+                    <label for="password"><i class="fa fa-key fa-fw"></i> Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Choose a password" required>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-group">
+                <button type="submit" class="templatemo-blue-button">Signup</button>
+            </div>
+        </form>
+
+        <!-- Login Link -->
+        <div class="signup-link">
+            <p>Already have an account? <a href="{% url 'login_page' %}">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-right">
+        <p>Copyright &copy; 2024 Smart Learn | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

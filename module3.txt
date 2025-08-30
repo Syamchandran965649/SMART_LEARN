@@ -1,0 +1,96 @@
+Module 3: Memory Management and File Systems
+1. Introduction to Memory Management
+
+    Definition: Memory management refers to the process of managing computer memory, including the organization and allocation of memory resources for programs and processes.
+    Importance: Proper memory management helps ensure that the system runs efficiently, with sufficient memory for all active processes.
+
+2. Types of Memory
+
+    Primary Memory (Main Memory):
+        RAM: Random Access Memory is used by the CPU to store instructions and data during processing.
+        Cache Memory: A small, high-speed storage used to temporarily hold frequently used data.
+    Secondary Memory:
+        Disk Storage: Hard drives (HDD) or Solid-State Drives (SSD) store data and applications permanently.
+    Tertiary Memory:
+        Optical Discs, Magnetic Tapes: Used for archival storage, not typically used for immediate access.
+
+3. Memory Management Strategies
+
+    Contiguous Allocation: Memory is divided into a series of fixed-size partitions, with each partition containing one process.
+
+    Paged Memory Allocation:
+        Memory is divided into fixed-size blocks called pages. The program is divided into pages that are stored in physical memory as they are needed.
+        Page Table: Maps virtual memory pages to physical memory frames.
+
+    Segmentation: Memory is divided into segments of variable sizes, each segment representing a logical unit such as a function, array, or stack.
+
+    Virtual Memory:
+        Definition: Virtual memory allows programs to use more memory than is physically available by using disk space as a temporary storage area.
+        Swap Space: Portion of the disk that is used for swapping data in and out of physical memory.
+        Page Fault: Occurs when a program tries to access a page that is not currently in physical memory.
+
+    Thrashing: When a system spends more time swapping pages in and out of memory than executing processes, often due to excessive use of virtual memory.
+
+4. Memory Allocation Techniques
+
+    First Fit: Allocates the first available block of memory that is large enough to hold the process.
+    Best Fit: Allocates the smallest available block of memory that fits the process.
+    Worst Fit: Allocates the largest available block of memory, leaving large unused gaps.
+    Next Fit: Allocates memory starting from where the last allocation took place.
+
+5. Fragmentation
+
+    External Fragmentation: Occurs when there is enough total memory, but not enough contiguous space to satisfy a process's request.
+    Internal Fragmentation: Occurs when allocated memory is larger than the process needs, leading to wasted space within allocated memory blocks.
+
+6. Paging and Segmentation
+
+    Paging: Divides physical and virtual memory into fixed-size blocks called pages and frames, respectively. Pages are mapped to frames through the page table.
+    Segmentation: Divides memory into segments of varying lengths. Each segment represents a logical unit of the process.
+    Page Tables and Segmentation Tables: Data structures used to store mapping between logical and physical memory addresses.
+
+7. File Systems
+
+    Definition: A file system is the method and structure used to store and organize files on a storage device.
+    Components:
+        File Control Block (FCB): Stores metadata about files (name, size, location, etc.).
+        Inode: Stores information about a file in UNIX-like systems, including ownership, permissions, and data block pointers.
+
+8. File System Structure
+
+    File Organization:
+        Sequential File Organization: Files are stored in a sequence, and access is done sequentially.
+        Indexed File Organization: Uses an index to point to the location of records, allowing faster access.
+        Hashed File Organization: Uses a hash function to determine the location of records, typically used for faster lookup.
+    File Allocation Methods:
+        Contiguous Allocation: Files are stored in consecutive blocks of memory.
+        Linked Allocation: Each file is a linked list of blocks, with each block pointing to the next.
+        Indexed Allocation: Each file has an index block that contains pointers to the file’s data blocks.
+
+9. Disk Scheduling
+
+    Disk Scheduling Algorithms: Manage the order in which disk access requests are serviced. Some common algorithms are:
+        FCFS (First-Come-First-Served): Serves requests in the order they arrive.
+        SSTF (Shortest Seek Time First): Chooses the request with the shortest seek time.
+        SCAN: The disk arm moves in one direction servicing requests, then reverses direction.
+        C-SCAN: Similar to SCAN but only moves in one direction, wrapping around to the beginning once it reaches the end.
+        LOOK: Similar to SCAN but the arm only goes as far as the last request in each direction.
+
+10. Journaling File Systems
+
+    Definition: A file system that keeps track of changes made to files and directories in a log (journal), ensuring data consistency in case of crashes.
+    Example File Systems:
+        EXT3 and EXT4 (used in Linux)
+        NTFS (used in Windows)
+        HFS+ (used in macOS)
+
+11. Case Studies of File Systems
+
+    NTFS (New Technology File System): The default file system for Windows, supports large file sizes, access control lists, and journaling.
+    EXT4 (Fourth Extended File System): The default file system for many Linux distributions, known for its reliability and performance.
+    FAT32 (File Allocation Table 32): A file system used for smaller devices and removable media.
+
+12. Virtual File Systems
+
+    Definition: An abstraction layer that provides a uniform interface to different file systems. It allows the OS to access different types of file systems in a consistent way.
+    Example: Linux uses the Virtual File System (VFS) to abstract access to different file systems like EXT4, NTFS, and others.

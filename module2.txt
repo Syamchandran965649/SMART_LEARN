@@ -1,0 +1,81 @@
+Module 2: Process Management and Scheduling
+1. Process and Process States
+
+    Definition of a Process: A process is a program in execution. It contains the program code, its current activity, and its execution context.
+    Process States:
+        New: The process is being created.
+        Ready: The process is waiting to be assigned to a processor.
+        Running: The process is being executed by the CPU.
+        Waiting: The process is waiting for some event to occur (e.g., I/O completion).
+        Terminated: The process has finished execution.
+
+2. Process Control Block (PCB)
+
+    Definition: The PCB is a data structure used by the operating system to store information about a process.
+    Contents:
+        Process ID (PID)
+        Process state
+        CPU registers (e.g., Program Counter, Stack Pointer)
+        Memory management information
+        I/O status
+        CPU scheduling information
+
+3. Process Scheduling
+
+    CPU Scheduling: The OS selects a process from the ready queue to execute on the CPU.
+    Schedulers:
+        Long-term scheduler: Decides which process to admit to the system.
+        Short-term scheduler: Selects processes from the ready queue for CPU execution.
+        Medium-term scheduler: Handles swapping processes in and out of the memory.
+    Scheduling Algorithms:
+        First-Come-First-Serve (FCFS): The first process to arrive is the first to be executed.
+        Shortest Job Next (SJN): Selects the process with the smallest burst time next.
+        Round Robin (RR): Processes are given a fixed time slice, and the CPU is rotated among them.
+        Priority Scheduling: Processes are scheduled based on priority levels.
+        Multilevel Queue Scheduling: Different queues are used for processes based on their priority or characteristics (e.g., foreground, background).
+
+4. Context Switching
+
+    Definition: The process of saving the state of a running process and restoring the state of the next process to be executed.
+    Steps:
+        Save the state of the current process.
+        Load the state of the next process.
+        Update the process control block (PCB).
+
+5. Inter-Process Communication (IPC)
+
+    Definition: Mechanisms provided by the OS to allow processes to communicate with each other.
+    Types of IPC:
+        Message Passing: Communication through sending and receiving messages.
+        Shared Memory: Processes communicate by reading and writing to shared memory.
+        Pipes and Named Pipes: A pipe is a communication channel used for unidirectional communication.
+
+6. Synchronization and Mutual Exclusion
+
+    Race Condition: A situation where the outcome of a process depends on the order in which tasks are executed.
+    Critical Section Problem: The need for mutual exclusion in a critical section to ensure that no two processes can access shared resources simultaneously.
+    Synchronization Mechanisms:
+        Locks: Used to prevent race conditions.
+        Semaphores: Used for signaling between processes to control access to shared resources.
+        Monitors: A high-level synchronization primitive that allows safe access to shared data.
+
+7. Deadlock
+
+    Definition: A situation where a set of processes are blocked because each process is waiting for a resource held by another process.
+    Conditions for Deadlock:
+        Mutual Exclusion: Resources are non-shareable.
+        Hold and Wait: Processes hold resources while waiting for others.
+        No Preemption: Resources cannot be forcibly taken from processes.
+        Circular Wait: A circular chain of processes exists.
+    Deadlock Prevention:
+        Prevention: Ensuring that at least one of the necessary conditions for deadlock is not satisfied.
+        Avoidance: Using algorithms like the Banker's Algorithm to allocate resources safely.
+        Detection and Recovery: Detecting deadlock and taking action to resolve it.
+
+8. Example Problem: Banker's Algorithm for Deadlock Avoidance
+
+    Description: The Banker's Algorithm is used to allocate resources to processes in such a way that a system remains in a safe state, i.e., deadlock will not occur.
+    Steps:
+        Define the number of resources and processes.
+        Define the maximum resources required and the current allocation for each process.
+        Check if the system can allocate resources to a process without causing deadlock.

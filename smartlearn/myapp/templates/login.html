@@ -1,0 +1,325 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Learn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            margin: 0;
+            padding: 10px;
+            background-image: url("{% static 'images/login.gif' %}");
+            background-size: auto 100%;
+            background-repeat: no-repeat;
+            background-position: left 20px top 30px;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .templatemo-content-widget {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px 50px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-right: 16%;
+            margin-left: 10px;
+            position: relative;
+        }
+
+        .title-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #040404;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 34px;
+            font-weight: 600;
+        }
+
+        .toggle-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-button:hover {
+            background-color: #0056b3;
+        }
+
+        .teacher-form {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control {
+            border-radius: 30px;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .templatemo-blue-button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 0;
+            width: 100%;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .templatemo-blue-button:hover {
+            background-color: #0056b3;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .signup-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: azure;
+        }
+
+        @media screen and (max-width: 768px) {
+            body {
+                background-size: cover;
+                background-position: center;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .templatemo-content-widget {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+
+            .title-bar {
+                font-size: 28px;
+                padding: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="title-bar">Smart Learn</div>
+
+    <div style="background: linear-gradient(to bottom, #ffafbd, #ffc3a0);" class="templatemo-content-widget templatemo-login-widget">
+        <header class="text-center">
+            <h1>Login</h1>
+        </header>
+
+        <button class="toggle-button" onclick="toggleForm()">Teacher</button>
+
+        <!-- Student Login Form -->
+        <form action="{% url 'login' %}" method="POST" class="templatemo-login-form student-form" id="student-login-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">
+                    <i class="fa fa-user fa-fw"></i> Username
+                </label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="js@dashboard.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">
+                    <i class="fa fa-key fa-fw"></i> Password
+                </label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="******" required>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="templatemo-blue-button">Login</button>
+            </div>
+            <div class="signup-link">
+                <a href="javascript:void(0);" onclick="showForgotPassword()">Forgot Password?</a>
+            </div>
+            
+            <!-- Forgot Password Form -->
+            <div id="forgot-password-form" style="display: none; margin-top: 20px;">
+                <div class="form-group">
+                    <label for="forgot-username"><i class="fa fa-user"></i> Enter Username</label>
+                    <input type="text" id="forgot-username" class="form-control" placeholder="Enter your username">
+                    <button type="button" class="templatemo-blue-button" onclick="verifyUsername()">Verify</button>
+                    <p id="verify-message" style="color: red; font-size: 14px;"></p>
+                </div>
+                
+                <div id="reset-password-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="new-password"><i class="fa fa-lock"></i> New Password</label>
+                        <input type="password" id="new-password" class="form-control" placeholder="New Password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password"><i class="fa fa-lock"></i> Confirm Password</label>
+                        <input type="password" id="confirm-password" class="form-control" placeholder="Confirm Password">
+                    </div>
+                    <button type="button" class="templatemo-blue-button" onclick="updatePassword()">Update Password</button>
+                    <p id="update-message" style="font-size: 14px;"></p>
+                </div>
+            </div>
+            
+            <div class="signup-link">
+                <p>Don't have an account? <a href="{% url 'signup_page' %}">Register here</a></p>
+            </div>
+        </form>
+
+        <!-- Teacher Login Form -->
+        <form action="{% url 'teacher_login' %}" method="POST" class="templatemo-login-form teacher-form" id="teacher-login-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username_teacher">
+                    <i class="fa fa-user fa-fw"></i> Teacher Username
+                </label>
+                <input type="text" id="username_teacher" name="username_teacher" class="form-control" placeholder="teacher@school.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password_teacher">
+                    <i class="fa fa-key fa-fw"></i> Password
+                </label>
+                <input type="password" id="password_teacher" name="password_teacher" class="form-control" placeholder="******" required>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="templatemo-blue-button">Login</button>
+            </div>
+        </form>
+    </div>
+
+    <footer class="text-right">
+        <p>&copy; 2024 Smart Learn | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function toggleForm() {
+            const studentForm = document.getElementById("student-login-form");
+            const teacherForm = document.getElementById("teacher-login-form");
+            const toggleButton = document.querySelector(".toggle-button");
+
+            if (studentForm.style.display === "none") {
+                studentForm.style.display = "block";
+                teacherForm.style.display = "none";
+                toggleButton.textContent = "Teacher";
+            } else {
+                studentForm.style.display = "none";
+                teacherForm.style.display = "block";
+                toggleButton.textContent = "Student";
+            }
+        }
+    </script>
+    <script>
+        function showForgotPassword() {
+            document.getElementById("forgot-password-form").style.display = "block";
+        }
+    
+        function verifyUsername() {
+            const username = document.getElementById("forgot-username").value;
+            fetch(`/verify_student_username/?username=${username}`)
+                .then(response => response.json())
+                .then(data => {
+                    const msg = document.getElementById("verify-message");
+                    if (data.exists) {
+                        msg.style.color = "green";
+                        msg.textContent = "Username verified!";
+                        document.getElementById("reset-password-fields").style.display = "block";
+                    } else {
+                        msg.style.color = "red";
+                        msg.textContent = "Username does not exist.";
+                        document.getElementById("reset-password-fields").style.display = "none";
+                    }
+                });
+        }
+    
+        function updatePassword() {
+    const username = document.getElementById("forgot-username").value;
+    const newPassword = document.getElementById("new-password").value;
+    const confirmPassword = document.getElementById("confirm-password").value;
+    const updateMsg = document.getElementById("update-message");
+
+    if (newPassword !== confirmPassword) {
+        updateMsg.style.color = "red";
+        updateMsg.textContent = "Passwords do not match.";
+        return;
+    }
+
+    fetch("/update_student_password/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: JSON.stringify({ username, new_password: newPassword })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            updateMsg.style.color = "green";
+            updateMsg.textContent = "Password updated successfully!";
+
+            // Hide forgot password form after 2 seconds
+            setTimeout(() => {
+                document.getElementById("forgot-password-form").style.display = "none";
+                // Optionally reset form fields
+                document.getElementById("forgot-username").value = "";
+                document.getElementById("new-password").value = "";
+                document.getElementById("confirm-password").value = "";
+                document.getElementById("reset-password-fields").style.display = "none";
+                document.getElementById("verify-message").textContent = "";
+                updateMsg.textContent = "";
+            }, 2000);
+        } else {
+            updateMsg.style.color = "red";
+            updateMsg.textContent = "Failed to update password.";
+        }
+    });
+}
+    </script>
+    
+</body>
+</html>

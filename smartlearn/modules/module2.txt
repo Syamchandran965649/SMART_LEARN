@@ -1,0 +1,22 @@
+Module 2: Process Management and Scheduling
+1. Process and Process States
+
+    Definition of a Process: A process is a program in execution. It contains the program code, its current activity, and its execution context.
+    Process States:
+        New: The process is being created.
+        Ready: The process is waiting to be assigned to a processor.
+        Running: The process is being executed by the CPU.
+        Waiting: The process is waiting for some event to occur (e.g., I/O completion).
+        Terminated: The process has finished execution.
+
+2. Process Control Block (PCB)
+
+    Definition: The PCB is a data structure used by the operating system to store information about a process.
+    Contents:
+        Process ID (PID)
+        Process state
+        CPU registers (e.g., Program Counter, Stack Pointer)
+        Memory management information
+        I/O status
+        CPU scheduling information
+

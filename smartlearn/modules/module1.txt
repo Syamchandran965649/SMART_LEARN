@@ -1,0 +1,21 @@
+Module 1: Introduction to Operating Systems
+1. Introduction to Operating Systems
+
+    Definition & Purpose of an Operating System:
+        An operating system (OS) is system software that manages hardware, software resources, and provides services for computer programs.
+        Functions of an OS: Process management, memory management, file system management, device management, security, and user interface.
+
+    Types of Operating Systems:
+        Batch Operating Systems: Processes are executed in batches without interaction with the user.
+        Multiprogramming Operating Systems: Multiple programs are executed by the OS simultaneously, enhancing CPU utilization.
+        Multitasking/Time-Sharing Systems: OS allows multiple tasks to share CPU time.
+        Real-Time Operating Systems (RTOS): Designed for applications that need to respond to inputs within a specific time frame (e.g., embedded systems).
+        Distributed Operating Systems: Coordinates multiple machines working together as a single unit.
+        Network Operating Systems: Manages networking resources and enables communication between different computers on a network.
+
+    Components of an Operating System:
+        Kernel: Core part of the OS responsible for resource management and communication between hardware and software.
+        User Interface: Provides interaction between the user and the OS (e.g., command-line interface or graphical user interface).
+        System Libraries: Provide functions and interfaces for applications to interact with the OS.
+        System Utilities: Software tools that provide essential system functions (e.g., file management, backups).
+

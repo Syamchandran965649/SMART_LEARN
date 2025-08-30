@@ -1,0 +1,181 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">  
+    <title>Smart Learn - Module Upload</title>
+    <meta name="description" content="">
+    <meta name="author" content="templatemo">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,400italic,700" rel="stylesheet" type="text/css">
+    <link href="{% static 'css/font-awesome.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/templatemo-style.css' %}" rel="stylesheet">
+    <style>
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+th {
+    background: linear-gradient(45deg, #ff8c00, #ff0080);
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+tr:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+    transform: scale(1.02);
+    transition: all 0.3s ease-in-out;
+}
+
+td {
+    position: relative;
+}
+
+/* Gamified Styling for Top 3 Ranks */
+tr:nth-child(1) td:first-child::before {
+    content: "🥇";
+    font-size: 22px;
+    position: absolute;
+    left: -2px;
+}
+
+tr:nth-child(2) td:first-child::before {
+    content: "🥈";
+    font-size: 22px;
+    position: absolute;
+    left: -2px;
+}
+
+tr:nth-child(3) td:first-child::before {
+    content: "🥉";
+    font-size: 22px;
+    position: absolute;
+    left: -2px;
+}
+
+/* First place row */
+tr:nth-child(2) {
+    background: #ffd700;
+    color: black;
+}
+
+/* Second place row */
+tr:nth-child(3) {
+    background: #c0c0c0;
+    color: black;
+}
+
+/* Third place row */
+tr:nth-child(4) {
+    background: #cd7f32;
+    color: white;
+}
+
+
+    </style>
+  </head>
+  <body>  
+    <div class="templatemo-flex-row">
+      <div class="templatemo-sidebar">
+        <header class="templatemo-site-header">
+          <div class="square"></div>
+          <h1>Student Dashboard</h1>
+        </header>
+        <div class="profile-photo-container">
+          <img src="{% static 'images/icon.png' %}" alt="Profile Photo" class="img-responsive">  
+        </div>      
+        
+        <div class="mobile-menu-icon">
+            <i class="fa fa-bars"></i>
+        </div>
+        <nav class="templatemo-left-nav">          
+          <ul>
+            <li><a href="{% url 'index' %}" ><i class="fa fa-home fa-fw"></i>Home</a></li>
+            <li><a href="{% url 'quick' %}"><i class="fa fa-bars fa-fw"></i>Quick Test</a></li>
+            <li><a href="{% url 'study_material' %}"><i class="fa fa-chart-line fa-fw"></i>Study Materials</a></li>
+            <li><a href="{% url 'leaderboard_s' %}" class="active"><i class="fa fa-eject"></i>leaderboard</a></li>
+            <li><a href="{% url 'signout' %}"><i class="fa fa-eject"></i>Sign Out</a></li>            
+          </ul>  
+        </nav>
+      </div>
+      <div style="background-image: url('{% static 'images/etherium.gif' %}'); 
+                  background-size: cover; 
+                  background-position: center center; 
+                  background-repeat: no-repeat; 
+                  height: 100vh;"
+           class="templatemo-content col-1 light-gray-bg">
+           
+        <div class="templatemo-top-nav-container">
+          <div class="row">
+            <nav class="templatemo-top-nav col-lg-12 col-md-12">
+              <ul class="text-uppercase">
+                <h2 style="font-size: 24px; font-weight: 600; text-align: center;" class="text-uppercase">Smart Learn</h2>
+              </ul>  
+            </nav> 
+          </div>
+        </div>
+
+        <!-- Module Upload Form -->
+        <div class="container mt-5">
+            <h2 style="font-size: larger; font-size: 52px; font-weight: bolder;" class="text-center">Leaderboard</h2>
+            <table class="table table-bordered table-striped">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student Name</th>
+                        <th>Quiz</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in leaderboard %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ entry.username }}</td>
+                        <td>{{ entry.quizzes }}</td>  <!-- Display all quizzes attempted -->
+                        <td>{{ entry.avg_score|floatformat:2 }}</td>  <!-- Display averaged score -->
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center">No leaderboard data available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                
+            </table>
+        </div>
+
+        <footer class="text-right" style="position: absolute; bottom: 20px; right: 20px; color: azure;">
+          <p>Copyright &copy; 2024 Smart Learn| All Rights Reserved</p>
+        </footer>         
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{% static 'js/jquery-1.11.2.min.js' %}"></script>    
+    <script src="{% static 'js/jquery-migrate-1.2.1.min.js' %}"></script> 
+    <script src="https://www.google.com/jsapi"></script> 
+    <script type="text/javascript" src="{% static 'js/templatemo-script.js' %}"></script>      
+  </body>
+</html>
